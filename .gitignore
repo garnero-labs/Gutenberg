@@ -1,0 +1,29 @@
+# Compiled class files and Maven build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# Generated scene / image artifacts
+*.png
+*.jpg
+*.jpeg
+
+# IDE and editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*~
