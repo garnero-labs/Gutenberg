@@ -9,6 +9,10 @@
 - **Graphics & Math:** LWJGL `3.3.6`, JOML `1.10.7`
 - **Target environment:** macOS (`aarch64` / `x86_64`) and Linux/Windows via Maven profiles
 
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPLv3)**. See the [LICENSE](LICENSE) file for the full text.
+
 ## Current Capabilities
 
 - Builds scenes via `SceneBuilder` (`TerrainScene`, `AxisLine`, `SphereEntity`, `CylinderEntity`, `VerticalLight`).
@@ -19,11 +23,8 @@
 
 ## Build and Run
 
-Compile with Maven:
+Compile with Maven and Run:
 
 ```bash
 mvn clean package
-
-Run:
-```bash
 java -XstartOnFirstThread --enable-native-access=ALL-UNNAMED -jar target/Gutenberg-0.1.0-SNAPSHOT-jar-with-dependencies.jar

@@ -1,12 +1,21 @@
-package com.jorgegarnero.gutenberg;
+package com.jorgegarnero.gutenberg ;
 
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.Objects;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.stb.STBImageWrite;
+/*
+ * Copyright (C) 2026 Jorge Julio Garnero
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+import java.io.IOException ;
+import java.nio.ByteBuffer ;
+import java.nio.file.Files ;
+import java.nio.file.Path ;
+import java.util.Objects ;
+import org.lwjgl.BufferUtils ;
+import org.lwjgl.stb.STBImageWrite ;
 
 public final class PngExporter {
 
