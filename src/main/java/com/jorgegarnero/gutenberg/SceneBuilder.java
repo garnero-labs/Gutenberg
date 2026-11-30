@@ -1,4 +1,4 @@
-package com.jorgegarnero.gutenberg.scene;
+package com.jorgegarnero.gutenberg;
 
 /*
  * Copyright (C) 2026 Jorge Julio Garnero

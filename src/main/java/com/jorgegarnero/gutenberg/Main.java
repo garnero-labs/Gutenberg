@@ -19,15 +19,37 @@ import static org.lwjgl.glfw.GLFW.glfwTerminate;
 import static org.lwjgl.glfw.GLFW.glfwWindowHint;
 import static org.lwjgl.system.MemoryUtil.NULL;
 
-import com.jorgegarnero.gutenberg.scene.SceneBuilder;
-import com.jorgegarnero.gutenberg.scene.SceneBuilder.TerrainScene;
+import com.jorgegarnero.gutenberg.SceneBuilder.TerrainScene;
 import java.nio.file.Path;
 import org.joml.Vector3d;
 import org.lwjgl.opengl.GL;
 
 public final class Main {
 
-    public static void main (String[] args) {
+    public static void main (String [] args) {
+
+        int w = 800 ;
+        int h = 600 ;
+        Vector3d eye    = new Vector3d (6,6,6) ;
+        Vector3d to     = new Vector3d (0,0,0) ;
+        Vector3d viewUp = new Vector3d (0,0,1) ;
+        Projection proj = new Projection (Projection.Mode.PERSPECTIVE, 0.1, 100.0, 5.0) ;
+        double pixelsPerMeter = 50.0 ;
+
+        Gutenberg gutenberg = new Gutenberg (w, h, eye, to, viewUp, Projection.Mode.PERSPECTIVE,
+                                             0.1, 100.0, 5.0, pixelsPerMeter) ;
+
+        gutenberg.init () ;
+        TerrainScene scene = new SceneBuilder ().buildDefaultScene () ;
+        try {
+            gutenberg.print (scene, "second-scene.png") ;
+        } finally {
+            gutenberg.terminate () ;
+        }
+
+    }
+
+    public static void mainOld (String [] args) {
 
         int width  = 800 ;
         int height = 600 ;
@@ -52,11 +74,12 @@ public final class Main {
             SceneBuilder builder = new SceneBuilder () ;
             TerrainScene scene = builder.buildDefaultScene () ;
 
-            Camera camera = new Camera (
-                    new Vector3d ( 8.0, 6.0, 10.0 ),
-                    new Vector3d ( 0.0, 0.0,  0.0 ),
-                    new Vector3d ( 0.0, 1.0,  0.0 )
-            ) ;
+            double length = 6 ;
+            Vector3d eye      = new Vector3d (length, length, length) ;
+            Vector3d toOrigin = new Vector3d (0,0,0) ;
+            Vector3d viewUp   = new Vector3d (0,0,1) ;
+
+            Camera camera = new Camera (eye, toOrigin, viewUp) ;
 
             Projection projection = new Projection (
                     Projection.Mode.PERSPECTIVE,
@@ -71,6 +94,7 @@ public final class Main {
             renderer.render (scene, camera, projection, viewport, 50.0) ;
 
             new PngExporter ().writePng (viewport, Path.of ("first-scene.png")) ;
+
         } finally {
             glfwDestroyWindow (window) ;
             glfwTerminate () ;

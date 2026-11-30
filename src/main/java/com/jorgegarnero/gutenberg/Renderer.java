@@ -44,12 +44,12 @@ import static org.lwjgl.opengl.GL11.glTranslated;
 import static org.lwjgl.opengl.GL11.glVertex3d;
 import static org.lwjgl.opengl.GL11.glViewport;
 
-import com.jorgegarnero.gutenberg.scene.SceneBuilder.AxisLine;
-import com.jorgegarnero.gutenberg.scene.SceneBuilder.ColorRgba;
-import com.jorgegarnero.gutenberg.scene.SceneBuilder.CylinderEntity;
-import com.jorgegarnero.gutenberg.scene.SceneBuilder.SphereEntity;
-import com.jorgegarnero.gutenberg.scene.SceneBuilder.TerrainScene;
-import com.jorgegarnero.gutenberg.scene.SceneBuilder.VerticalLight;
+import com.jorgegarnero.gutenberg.SceneBuilder.AxisLine;
+import com.jorgegarnero.gutenberg.SceneBuilder.ColorRgba;
+import com.jorgegarnero.gutenberg.SceneBuilder.CylinderEntity;
+import com.jorgegarnero.gutenberg.SceneBuilder.SphereEntity;
+import com.jorgegarnero.gutenberg.SceneBuilder.TerrainScene;
+import com.jorgegarnero.gutenberg.SceneBuilder.VerticalLight;
 import java.nio.ByteBuffer;
 import java.nio.DoubleBuffer;
 import java.util.Objects;
